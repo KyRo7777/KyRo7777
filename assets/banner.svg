@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 200" role="img" aria-label="Hi! It's me Dhrubajyoti">
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" x2="1280"><stop offset="0" stop-color="#2f8f6b"/><stop offset="1" stop-color="#173f73"/></linearGradient>
+<clipPath id="c"><rect width="1280" height="200"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="1280" height="112" fill="url(#g)"/>
+<g fill="url(#g)"><path opacity=".5" transform="translate(0 32)" d="M0 128 C200 95 420 165 640 130 S1040 105 1280 128 V0 H0 Z"><animate attributeName="d" dur="9s" repeatCount="indefinite" values="M0 128 C200 95 420 165 640 130 S1040 105 1280 128 V0 H0 Z;M0 122 C200 160 420 100 640 126 S1040 158 1280 122 V0 H0 Z;M0 128 C200 95 420 165 640 130 S1040 105 1280 128 V0 H0 Z"/></path>
+<path d="M0 132 C220 160 420 105 640 132 S1060 160 1280 130 V0 H0 Z"><animate attributeName="d" dur="7s" repeatCount="indefinite" values="M0 132 C220 160 420 105 640 132 S1060 160 1280 130 V0 H0 Z;M0 136 C220 108 420 158 640 134 S1060 108 1280 136 V0 H0 Z;M0 132 C220 160 420 105 640 132 S1060 160 1280 130 V0 H0 Z"/></path></g>
+<text x="640" y="96" text-anchor="middle" fill="#fff" font-size="68" font-weight="700" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">Hi! It's me Dhrubajyoti 📊<animate attributeName="opacity" from="0" to="1" dur="1.2s"/></text>
+</g></svg>

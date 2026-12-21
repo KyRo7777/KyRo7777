@@ -3,6 +3,7 @@
 Needs GITHUB_TOKEN and GITHUB_REPOSITORY_OWNER, both supplied by GitHub Actions.
 Standard library only.
 """
+import datetime as dt
 import json
 import os
 import urllib.request
@@ -13,8 +14,8 @@ from pathlib import Path
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 FONT = "-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
 THEMES = {
-    "light": dict(bg="#ffffff", line="#d0d7de", text="#1f2328", dim="#59636e", accent="#0969da"),
-    "dark": dict(bg="#0d1117", line="#30363d", text="#e6edf3", dim="#9198a1", accent="#4493f8"),
+    "light": dict(bg="#ffffff", line="#d0d7de", text="#1f2328", dim="#59636e", accent="#1a7f37", title="#0969da"),
+    "dark": dict(bg="#282c34", line="#3e4451", text="#e6edf3", dim="#e58a90", accent="#8eb573", title="#e4bf7a"),
 }
 QUERY = """
 query($login: String!, $cursor: String) {
@@ -70,7 +71,7 @@ def card(width, height, title, body, t):
             f'font-family="{FONT}">'
             f'<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="8" '
             f'fill="{t["bg"]}" stroke="{t["line"]}"/>'
-            + text(20, 32, title, t["text"], 15, 600) + "".join(body) + "</svg>\n")
+            + text(20, 32, title, t["title"], 15, 600) + "".join(body) + "</svg>\n")
 
 
 def overview(user, t):
@@ -111,29 +112,71 @@ def languages(user, t):
     return card(420, 180, "Languages by repository", body, t)
 
 
-def activity(user, t):
+def calendar_days(user):
     weeks = user["contributionsCollection"]["contributionCalendar"]["weeks"]
-    totals = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in weeks]
-    peak, step, body = max(totals + [1]), 820 / len(weeks), []
-    month = None
-    for i, (week, n) in enumerate(zip(weeks, totals)):
-        x, start = 20 + i * step, week["contributionDays"][0]["date"]
-        height = max(2, 110 * n / peak)
-        body.append(f'<rect x="{x:.1f}" y="{165 - height:.1f}" width="{step - 3:.1f}" height="{height:.1f}" '
-                    f'rx="2" fill="{t["accent"] if n else t["line"]}"><title>Week of {start}: {n}</title></rect>')
-        if start[5:7] != month and i < len(weeks) - 2:
-            if month is not None:
-                name = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[int(start[5:7]) - 1]
-                body.append(text(f"{x:.1f}", 186, name, t["dim"], 11))
-            month = start[5:7]
-    body.append(text(840, 32, f"Best week: {max(totals)}", t["dim"], 12, 400, "end"))
-    return card(860, 200, "Contributions per week, last 12 months", body, t)
+    return [(i, dt.date.fromisoformat(d["date"]), d["contributionCount"])
+            for i, week in enumerate(weeks) for d in week["contributionDays"]]
+
+
+def streaks(counts):
+    """Return (current, longest). A zero today does not end the current streak yet."""
+    run = longest = 0
+    for n in counts:
+        run = run + 1 if n else 0
+        longest = max(longest, run)
+    current = 0
+    for n in reversed(counts[:-1] if counts and not counts[-1] else counts):
+        if not n:
+            break
+        current += 1
+    return current, longest
+
+
+def streak(user, t):
+    counts = [n for _, _, n in calendar_days(user)]
+    current, longest = streaks(counts)
+    body = []
+    for x, value, label in ((150, sum(counts), "Total contributions"),
+                            (430, current, "Current streak (days)"),
+                            (710, longest, "Longest streak (days)")):
+        body += [text(x, 88, f"{value:,}", t["accent"], 32, 700, "middle"),
+                 text(x, 116, label, t["dim"], 13, 400, "middle")]
+    return card(860, 140, "Contribution streaks, last 12 months", body, t)
+
+
+def snake(user, t):
+    """A snake crosses the contribution grid column by column and eats each square."""
+    days = calendar_days(user)
+    peak, pitch, seconds = max([n for *_, n in days] + [1]), 15, 45
+    columns = days[-1][0] + 1
+    left = (860 - columns * pitch) / 2
+    path = [(c, r) for c in range(columns) for r in (range(7) if c % 2 == 0 else range(6, -1, -1))]
+    order = {cell: i for i, cell in enumerate(path)}
+    body = []
+    for week, date, n in days:
+        row = (date.weekday() + 1) % 7  # GitHub weeks start on Sunday
+        x, y = left + week * pitch, 52 + row * pitch
+        square = f'<rect x="{x:.1f}" y="{y}" width="12" height="12" rx="2" '
+        body.append(square + f'fill="{t["line"]}" opacity=".6"/>')
+        if n:
+            eaten = (order[week, row] + 1) / (len(path) + 1)
+            body.append(square + f'fill="{t["accent"]}" opacity="{0.4 + 0.6 * n / peak:.2f}">'
+                        f'<animate attributeName="visibility" calcMode="discrete" values="visible;hidden" '
+                        f'keyTimes="0;{eaten:.4f}" dur="{seconds}s" repeatCount="indefinite"/></rect>')
+    route = "M0 0" + "".join(f"L{c * pitch} {r * pitch}" for c, r in path[1:])
+    for k in range(5, -1, -1):  # tail first, so the head is drawn on top
+        size = 13 - k
+        offset = (12 - size) / 2
+        body.append(f'<rect x="{left + offset:.1f}" y="{52 + offset}" width="{size}" height="{size}" rx="4" '
+                    f'fill="{t["title"]}"><animateMotion path="{route}" dur="{seconds}s" '
+                    f'begin="{k * seconds / len(path):.3f}s" repeatCount="indefinite"/></rect>')
+    return card(860, 175, "Snake eating my contributions", body, t)
 
 
 def build(user, out=ASSETS):
     out.mkdir(parents=True, exist_ok=True)
     for theme, colors in THEMES.items():
-        for draw in (overview, languages, activity):
+        for draw in (overview, languages, streak, snake):
             (out / f"{draw.__name__}-{theme}.svg").write_text(draw(user, colors), encoding="utf-8")
 
 

@@ -1,20 +1,56 @@
-<h1 align="center">Dhrubajyoti Das</h1>
-
 <p align="center">
-  <b>AI / Machine Learning Student & Developer · Python, SQL, scikit-learn · Data Analytics</b><br/>
-  I take raw datasets through cleaning, statistical testing and modelling to findings people can act on.
+  <img src="assets/banner.svg" alt="Hi! It's me Dhrubajyoti" width="100%"/>
 </p>
 
----
+<h1 align="center">👋 I'm Dhrubajyoti Das</h1>
 
-### About
+<h3 align="center">An AI / Machine Learning student who loves working with data</h3>
 
-- **End-to-end projects** on public datasets in e-commerce, healthcare, marketing and transport, from raw files to written insights.
-- **Large data without a cluster:** cleaned 48.7 million NYC taxi records with DuckDB and Parquet, logging every rule and row removed.
-- **Statistics before conclusions:** chi-square, Mann-Whitney U, Spearman correlation and confidence intervals.
-- **Honest model evaluation:** dummy baselines, threshold tuning, calibration checks and ablation, not just accuracy.
+<p align="center">
+  <img src="assets/coding.svg" alt="Developer at two monitors showing code and a chart" width="500"/>
+</p>
 
-### Projects
+- 🔭 I'm currently working on **data analysis case studies in healthcare, transport, marketing and e-commerce**
+- 🌱 I'm currently learning **machine learning, computer vision and statistics**
+- 👨‍💻 All of my public projects are available at [github.com/KyRo7777](https://github.com/KyRo7777?tab=repositories)
+- 💬 Ask me about **Python, SQL, Pandas, scikit-learn, A/B testing**
+- ⚡ Fun fact: **I cleaned 48.7 million NYC taxi trips without a cluster, using DuckDB**
+
+### Languages and Tools:
+
+<h4 align="left">Data analysis:</h4>
+<p align="left">
+  <a href="https://www.python.org"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" title="Python" width="40" height="40"/></a>
+  <a href="https://pandas.pydata.org"><img src="https://cdn.simpleicons.org/pandas/E70488" alt="Pandas" title="Pandas" width="40" height="40"/></a>
+  <a href="https://numpy.org"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/numpy/numpy-original.svg" alt="NumPy" title="NumPy" width="40" height="40"/></a>
+  <a href="https://duckdb.org"><img src="https://cdn.simpleicons.org/duckdb/E5B800" alt="DuckDB" title="DuckDB" width="40" height="40"/></a>
+  <a href="https://www.sqlite.org"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/sqlite/sqlite-original.svg" alt="SQLite" title="SQLite" width="40" height="40"/></a>
+</p>
+
+<h4 align="left">Machine learning and computer vision:</h4>
+<p align="left">
+  <a href="https://scikit-learn.org"><img src="https://cdn.simpleicons.org/scikitlearn/F7931E" alt="scikit-learn" title="scikit-learn" width="40" height="40"/></a>
+  <a href="https://www.tensorflow.org"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tensorflow/tensorflow-original.svg" alt="TensorFlow" title="TensorFlow" width="40" height="40"/></a>
+  <a href="https://opencv.org"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/opencv/opencv-original.svg" alt="OpenCV" title="OpenCV" width="40" height="40"/></a>
+  <a href="https://scipy.org"><img src="https://cdn.simpleicons.org/scipy/8CAAE6" alt="SciPy" title="SciPy" width="40" height="40"/></a>
+</p>
+
+<h4 align="left">Visualisation:</h4>
+<p align="left">
+  <a href="https://matplotlib.org"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/matplotlib/matplotlib-original.svg" alt="Matplotlib" title="Matplotlib" width="40" height="40"/></a>
+  <a href="https://lookerstudio.google.com"><img src="https://cdn.simpleicons.org/looker/4285F4" alt="Looker Studio" title="Looker Studio" width="40" height="40"/></a>
+  <a href="https://sheets.google.com"><img src="https://cdn.simpleicons.org/googlesheets/34A853" alt="Google Sheets" title="Google Sheets" width="40" height="40"/></a>
+</p>
+
+<h4 align="left">Development and tools:</h4>
+<p align="left">
+  <a href="https://flask.palletsprojects.com"><img src="https://cdn.simpleicons.org/flask/3BABC3" alt="Flask" title="Flask" width="40" height="40"/></a>
+  <a href="https://www.docker.com"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" alt="Docker" title="Docker" width="40" height="40"/></a>
+  <a href="https://jupyter.org"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/jupyter/jupyter-original.svg" alt="Jupyter" title="Jupyter" width="40" height="40"/></a>
+  <a href="https://colab.research.google.com"><img src="https://cdn.simpleicons.org/googlecolab/F9AB00" alt="Google Colab" title="Google Colab" width="40" height="40"/></a>
+</p>
+
+### Projects:
 
 | Project | What it is | Highlight |
 |---|---|---|
@@ -24,7 +60,8 @@
 | **[10-Year Heart Disease Risk](https://github.com/KyRo7777/Chronic-heart-disease)** | Logistic Regression on the Framingham Heart Study dataset | Shows why 84.8% accuracy misleads: recall on real cases is only 8% |
 | **[Spotify User Analytics Dashboard](https://github.com/KyRo7777/Spotify-user-analytics-dashboard)** | Interactive Google Sheets dashboard with pivot tables and slicers | 5,000 users across 18 fields |
 
-### Data analysis case studies
+<details>
+<summary><b>Data analysis case studies</b> (click to open)</summary>
 
 | Study | What I did | Key result |
 |---|---|---|
@@ -33,21 +70,9 @@
 | **Marketing A/B Test** | Compared ad and control groups across 588,101 users, with 95% confidence intervals, frequency and timing analysis | 2.55% vs 1.79% conversion, a 43% relative lift |
 | **Olist E-Commerce Analysis** | Joined and audited a multi-table Brazilian marketplace dataset; RFM segmentation and seller scorecards | 17.6% of sellers drive 80% of revenue; reviews fall from 4.32 for early orders to 1.71 for very late ones |
 
-### Tech stack
+</details>
 
-**Data analysis:**<br/>
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white) ![SQL](https://img.shields.io/badge/SQL-4B5563?style=flat-square) ![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black) ![Parquet](https://img.shields.io/badge/Apache_Parquet-50ABF1?style=flat-square&logo=apacheparquet&logoColor=white)
-
-**Statistics and machine learning:**<br/>
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white) ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white) ![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=flat-square&logo=scipy&logoColor=white) ![statsmodels](https://img.shields.io/badge/statsmodels-4B5563?style=flat-square) ![A/B Testing](https://img.shields.io/badge/A%2FB_Testing-4B5563?style=flat-square) ![Hypothesis Testing](https://img.shields.io/badge/Hypothesis_Testing-4B5563?style=flat-square)
-
-**Visualisation:**<br/>
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557c?style=flat-square) ![Seaborn](https://img.shields.io/badge/Seaborn-4c72b0?style=flat-square) ![Looker Studio](https://img.shields.io/badge/Looker_Studio-4285F4?style=flat-square&logo=looker&logoColor=white)
-
-**Development and tools:**<br/>
-![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Google Colab](https://img.shields.io/badge/Google_Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white) ![Google Sheets](https://img.shields.io/badge/Google_Sheets-34A853?style=flat-square&logo=googlesheets&logoColor=white)
-
-### GitHub stats
+### GitHub stats:
 
 <p align="center">
   <picture>
@@ -62,9 +87,14 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"/>
-    <img src="assets/activity-light.svg" alt="Contribution activity, last 12 months" width="100%"/>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark.svg"/>
+    <img src="assets/streak-light.svg" alt="Contribution streaks, last 12 months" width="100%"/>
   </picture>
 </p>
 
-<sub>These cards are rebuilt every day by a GitHub Action from the GitHub API.</sub>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg"/>
+    <img src="assets/snake-light.svg" alt="Snake eating my contribution graph" width="100%"/>
+  </picture>
+</p>
