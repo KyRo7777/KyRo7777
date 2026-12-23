@@ -69,11 +69,12 @@
 | **[IT Spend Dashboard](https://github.com/KyRo7777/IT-Department-Dashboard)** | Power BI report on 166,216 spending lines, with 41 DAX measures and a CFO brief | Traced a reported 5.9% overspend to plan credits that were never booked |
 | **[India Air Quality](https://github.com/KyRo7777/National-Air-Quality)** | Excel workbook and interactive dashboard on 26 cities, 2015 to July 2020 | PM2.5 fell in all 19 cities with data for both the 2020 lockdown and the same weeks of 2019 |
 | **[COVID-19 Time Series](https://github.com/KyRo7777/COVID19-Analysis)** | Python analysis of the Johns Hopkins data, with maps, wave comparisons and significance tests | Deaths per case fell from 2.27% in 2020 to 0.33% in 2022 |
+| **[Pro Kabaddi League](https://github.com/KyRo7777/Pro-Kabaddi-League)** | Python statistics on 1,064 matches over ten seasons: scoring, consistency, home advantage and what wins | A team's win rate follows its tackle points (r = 0.50) far more than its raid points (r = 0.20) |
 | **[OpenCV Image Processing and CNN](https://github.com/KyRo7777/OpenCv-Image-Processing-and-CNN)** | Computer vision notebook, from basic image operations to face detection and recognition | Ends with a CNN that classifies Simpsons characters |
 | **[Parkinson's Disease Prediction](https://github.com/KyRo7777/Parkinson-s-disease-prediction)** | Linear SVM on 22 voice measurements, compared with Random Forest | 87.2% test accuracy |
 | **[10-Year Heart Disease Risk](https://github.com/KyRo7777/Chronic-heart-disease)** | Logistic Regression on the Framingham Heart Study dataset | Shows why 84.8% accuracy misleads: recall on real cases is only 8% |
 
-**More projects:** [Loan Default Analysis](https://github.com/KyRo7777/Loan-Default-Analysis) (statistics) · [E-Commerce Orders](https://github.com/KyRo7777/Ecommerce-Orders-PowerBI) (Power BI) · [Retail Store](https://github.com/KyRo7777/Retail-Store-SQL) (SQL) · [India CPI Inflation](https://github.com/KyRo7777/India-CPI-Inflation) (Excel) · [US Healthcare](https://github.com/KyRo7777/US-Healthcare) (Excel)
+**More projects:** [Loan Default Analysis](https://github.com/KyRo7777/Loan-Default-Analysis) (statistics) · [E-Commerce Orders](https://github.com/KyRo7777/Ecommerce-Orders-PowerBI) (Power BI) · [Retail Store](https://github.com/KyRo7777/Retail-Store-SQL) (SQL) · [India CPI Inflation](https://github.com/KyRo7777/India-CPI-Inflation) (Excel) · [US Healthcare](https://github.com/KyRo7777/US-Healthcare) (Excel) · [Superstore Sales](https://github.com/KyRo7777/Superstore-Sales) (Python)
 
 <details>
 <summary><b>Data analysis case studies</b> (click to open)</summary>
