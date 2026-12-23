@@ -16,6 +16,15 @@
 - 💬 Ask me about **Python, SQL, Pandas, scikit-learn, A/B testing**
 - ⚡ Fun fact: **I cleaned 48.7 million NYC taxi trips without a cluster, using DuckDB**
 
+### 🌐 Explore My Portfolio
+
+<p align="center">
+  <a href="https://kyro7777.github.io/portfolio/"><img src="https://img.shields.io/badge/Visit%20My%20Portfolio-06B6D4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Visit my portfolio"/></a>
+  <a href="https://kyro7777.github.io/portfolio/Dhrubajyoti-Das-Resume.pdf"><img src="https://img.shields.io/badge/View%20Resume-2563EB?style=for-the-badge&logo=readme&logoColor=white" alt="View my resume"/></a>
+</p>
+
+<p align="center">Projects • Certificates • Skills • Resume</p>
+
 ### Languages and Tools:
 
 <h4 align="left">Data analysis:</h4>
