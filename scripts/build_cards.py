@@ -3,9 +3,11 @@
 Needs GITHUB_TOKEN and GITHUB_REPOSITORY_OWNER, both supplied by GitHub Actions.
 Standard library only.
 """
+import csv
 import datetime as dt
 import json
 import os
+import urllib.error
 import urllib.request
 from collections import Counter
 from html import escape
@@ -17,6 +19,8 @@ THEMES = {
     "light": dict(bg="#ffffff", line="#d0d7de", text="#1f2328", dim="#59636e", accent="#1a7f37", title="#0969da"),
     "dark": dict(bg="#282c34", line="#3e4451", text="#e6edf3", dim="#e58a90", accent="#8eb573", title="#e4bf7a"),
 }
+PAINT = "https://raw.githubusercontent.com/{}/contribution-art/main/paint.csv"
+SHADES = {"FIRST_QUARTILE": .3, "SECOND_QUARTILE": .5, "THIRD_QUARTILE": .75, "FOURTH_QUARTILE": 1}
 QUERY = """
 query($login: String!, $cursor: String) {
   user(login: $login) {
@@ -24,7 +28,7 @@ query($login: String!, $cursor: String) {
     contributionsCollection {
       contributionCalendar {
         totalContributions
-        weeks { contributionDays { date contributionCount } }
+        weeks { contributionDays { date contributionCount contributionLevel } }
       }
     }
     repositories(first: 100, after: $cursor, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
@@ -56,8 +60,20 @@ def fetch(login, token):
         repos += page["nodes"]
         if not page["pageInfo"]["hasNextPage"]:
             user["repositories"]["nodes"] = repos
+            user["paint"] = fetch_paint(login)
             return user
         cursor = page["pageInfo"]["endCursor"]
+
+
+def fetch_paint(login):
+    """Return {date: commits} that only draw on the graph, or nothing once that repository is gone."""
+    try:
+        with urllib.request.urlopen(PAINT.format(login), timeout=30) as response:
+            return {row["date"]: int(row["dots"]) for row in csv.DictReader(response.read().decode().splitlines())}
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return {}
+        raise
 
 
 def text(x, y, value, fill, size=13, weight=400, anchor="start"):
@@ -76,9 +92,8 @@ def card(width, height, title, body, t):
 
 def overview(user, t):
     repos = user["repositories"]
-    calendar = user["contributionsCollection"]["contributionCalendar"]
     stats = [
-        ("Contributions, last 12 months", calendar["totalContributions"]),
+        ("Contributions, last 12 months" + (", without the drawing" if user["paint"] else ""), sum(work(user))),
         ("Public repositories", repos["totalCount"]),
         ("Stars earned", sum(r["stargazerCount"] for r in repos["nodes"])),
         ("Followers", user["followers"]["totalCount"]),
@@ -114,8 +129,13 @@ def languages(user, t):
 
 def calendar_days(user):
     weeks = user["contributionsCollection"]["contributionCalendar"]["weeks"]
-    return [(i, dt.date.fromisoformat(d["date"]), d["contributionCount"])
+    return [(i, dt.date.fromisoformat(d["date"]), d["contributionCount"], d["contributionLevel"])
             for i, week in enumerate(weeks) for d in week["contributionDays"]]
+
+
+def work(user):
+    """Contributions per day, leaving out the commits that only draw on the graph."""
+    return [max(0, n - user["paint"].get(date.isoformat(), 0)) for _, date, n, _ in calendar_days(user)]
 
 
 def streaks(counts):
@@ -133,9 +153,9 @@ def streaks(counts):
 
 
 def streak(user, t):
-    counts = [n for _, _, n in calendar_days(user)]
+    counts = work(user)
     current, longest = streaks(counts)
-    body = []
+    body = [text(840, 32, "The drawing on my graph is not counted", t["dim"], 12, 400, "end")] if user["paint"] else []
     for x, value, label in ((150, sum(counts), "Total contributions"),
                             (430, current, "Current streak (days)"),
                             (710, longest, "Longest streak (days)")):
@@ -147,20 +167,20 @@ def streak(user, t):
 def snake(user, t):
     """A snake crosses the contribution grid column by column and eats each square."""
     days = calendar_days(user)
-    peak, pitch, seconds = max([n for *_, n in days] + [1]), 15, 45
+    pitch, seconds = 15, 45
     columns = days[-1][0] + 1
     left = (860 - columns * pitch) / 2
     path = [(c, r) for c in range(columns) for r in (range(7) if c % 2 == 0 else range(6, -1, -1))]
     order = {cell: i for i, cell in enumerate(path)}
     body = []
-    for week, date, n in days:
+    for week, date, _, level in days:
         row = (date.weekday() + 1) % 7  # GitHub weeks start on Sunday
         x, y = left + week * pitch, 52 + row * pitch
         square = f'<rect x="{x:.1f}" y="{y}" width="12" height="12" rx="2" '
         body.append(square + f'fill="{t["line"]}" opacity=".6"/>')
-        if n:
+        if level in SHADES:
             eaten = (order[week, row] + 1) / (len(path) + 1)
-            body.append(square + f'fill="{t["accent"]}" opacity="{0.4 + 0.6 * n / peak:.2f}">'
+            body.append(square + f'fill="{t["accent"]}" opacity="{SHADES[level]}">'
                         f'<animate attributeName="visibility" calcMode="discrete" values="visible;hidden" '
                         f'keyTimes="0;{eaten:.4f}" dur="{seconds}s" repeatCount="indefinite"/></rect>')
     route = "M0 0" + "".join(f"L{c * pitch} {r * pitch}" for c, r in path[1:])
